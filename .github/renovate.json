@@ -16,6 +16,17 @@
         "minor"
       ],
       "enabled": false
+    },
+    {
+      "description": "Each ansible release pins a narrow ansible-core range, so the two must be updated together",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchPackageNames": [
+        "ansible",
+        "ansible-core"
+      ],
+      "groupName": "ansible"
     }
   ],
   "customManagers": [
