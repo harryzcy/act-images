@@ -18,7 +18,7 @@
       "enabled": false
     },
     {
-      "description": "Each ansible release pins a narrow ansible-core range, so the two must be updated together",
+      "description": "Each ansible release pins a narrow ansible-core range, so the two must be updated together, in one PR even when the ansible bump is major",
       "matchDatasources": [
         "pypi"
       ],
@@ -26,7 +26,8 @@
         "ansible",
         "ansible-core"
       ],
-      "groupName": "ansible"
+      "groupName": "ansible",
+      "separateMajorMinor": false
     }
   ],
   "customManagers": [
