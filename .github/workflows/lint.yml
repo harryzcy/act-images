@@ -10,7 +10,7 @@ permissions:
 jobs:
   super-linter:
     name: Super Linter
-    uses: harryzcy/github-actions/.github/workflows/linter.yml@2ae43e8d3c81b18287d9eb0f6221478fe053698a # main
+    uses: harryzcy/github-actions/.github/workflows/linter.yml@3b16488af9e2dafb70f893a70396a81d9af61f6a # main
 
   readme:
     name: Correct README
@@ -20,7 +20,7 @@ jobs:
       pull-requests: read
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -38,4 +38,4 @@ jobs:
 
   renovate:
     name: Renovate Config
-    uses: harryzcy/github-actions/.github/workflows/renovate.yml@2ae43e8d3c81b18287d9eb0f6221478fe053698a # main
+    uses: harryzcy/github-actions/.github/workflows/renovate.yml@3b16488af9e2dafb70f893a70396a81d9af61f6a # main
