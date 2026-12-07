@@ -114,7 +114,7 @@ apt-get-retry -qq -y install --no-install-recommends --no-install-suggests "${pa
 # Docker
 echo "Installing Docker"
 install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+curl-retry -sS https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 chmod a+r /etc/apt/keyrings/docker.gpg
 dpkg_arch="$(dpkg --print-architecture)"
 codename="$(lsb_release -cs)"
@@ -131,13 +131,17 @@ echo "Docker buildx installed: $(docker buildx version)"
 
 # Go
 echo "Installing Go $GO_VERSION"
-curl -L https://go.dev/dl/go$GO_VERSION.linux-$arch.tar.gz | tar -C /usr/local -xzf -
+curl-retry -o /tmp/go.tar.gz https://go.dev/dl/go$GO_VERSION.linux-$arch.tar.gz
+tar -C /usr/local -xzf /tmp/go.tar.gz
+rm /tmp/go.tar.gz
 echo "Go installed: $(go version) at $(which go)"
 # End Go
 
 # Node
 echo "Installing Node $NODE_VERSION"
-curl https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$arch_short.tar.xz | tar --file=- --extract --xz --directory /usr/local/ --strip-components=1
+curl-retry -o /tmp/node.tar.xz https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$arch_short.tar.xz
+tar --file=/tmp/node.tar.xz --extract --xz --directory /usr/local/ --strip-components=1
+rm /tmp/node.tar.xz
 npm install -g npm@$NPM_VERSION
 echo "Node installed: $(node -v) at $(which node)"
 echo "npm installed: $(npm -v) at $(which npm)"
@@ -156,7 +160,9 @@ echo "ansible-lint installed: $(ansible-lint --version) at $(which ansible-lint)
 
 # kubeconform
 echo "Installing kubeconform"
-curl -L https://github.com/yannh/kubeconform/releases/download/v$KUBECONFORM_VERSION/kubeconform-linux-$arch.tar.gz | tar -C /usr/local/bin -xzf -
+curl-retry -o /tmp/kubeconform.tar.gz https://github.com/yannh/kubeconform/releases/download/v$KUBECONFORM_VERSION/kubeconform-linux-$arch.tar.gz
+tar -C /usr/local/bin -xzf /tmp/kubeconform.tar.gz
+rm /tmp/kubeconform.tar.gz
 chmod +x /usr/local/bin/kubeconform
 echo "kubeconform installed: $(kubeconform -v) at $(which kubeconform)"
 # End kubeconform
@@ -167,14 +173,14 @@ kube_linter_arch_ext=""
 if [[ "$arch" == "arm64" ]]; then
   kube_linter_arch_ext="_arm64"
 fi
-curl -L https://github.com/stackrox/kube-linter/releases/download/v$KUBE_LINTER_VERSION/kube-linter-linux$kube_linter_arch_ext -o /usr/local/bin/kube-linter
+curl-retry https://github.com/stackrox/kube-linter/releases/download/v$KUBE_LINTER_VERSION/kube-linter-linux$kube_linter_arch_ext -o /usr/local/bin/kube-linter
 chmod +x /usr/local/bin/kube-linter
 echo "kube-linter installed: $(kube-linter version) at $(which kube-linter)"
 # End kube-linter
 
 # jq
 echo "Installing jq"
-curl -L https://github.com/jqlang/jq/releases/download/jq-$JQ_VERSION/jq-linux-$arch -o /usr/local/bin/jq
+curl-retry https://github.com/jqlang/jq/releases/download/jq-$JQ_VERSION/jq-linux-$arch -o /usr/local/bin/jq
 chmod +x /usr/local/bin/jq
 echo "jq installed: $(jq --version) at $(which jq)"
 # End jq
