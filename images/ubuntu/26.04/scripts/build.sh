@@ -61,7 +61,7 @@ apt-get-retry -qq -y install --no-install-recommends --no-install-suggests "${pa
 
 # Rust
 echo "Installing Rust"
-curl -fsSL https://raw.githubusercontent.com/rust-lang/rustup/$RUSTUP_VERSION/rustup-init.sh | sh -s -- -y --default-toolchain=$RUST_VERSION --profile=minimal
+curl-retry -sS https://raw.githubusercontent.com/rust-lang/rustup/$RUSTUP_VERSION/rustup-init.sh | sh -s -- -y --default-toolchain=$RUST_VERSION --profile=minimal
 export PATH="${PATH}:/root/.cargo/bin"
 echo "Rust installed: $(rustc --version) at $(which rustc)"
 # End Rust
@@ -70,7 +70,7 @@ echo "Rust installed: $(rustc --version) at $(which rustc)"
 # requre Rust to be installed
 echo "Installing git"
 pushd /tmp || exit >/dev/null
-curl -OL https://mirrors.edge.kernel.org/pub/software/scm/git/git-$GIT_VERSION.tar.gz
+curl-retry -O https://mirrors.edge.kernel.org/pub/software/scm/git/git-$GIT_VERSION.tar.gz
 tar -xzvf git-$GIT_VERSION.tar.gz >/dev/null
 pushd git-$GIT_VERSION/ || exit
 make -j "$(nproc)" configure
@@ -86,7 +86,7 @@ echo "git installed: $(git --version)"
 # Python
 echo "Installing Python $PYTHON_VERSION"
 pushd /tmp || exit >/dev/null
-curl -sSOL https://www.python.org/ftp/python/$PYTHON_VERSION/Python-$PYTHON_VERSION.tgz
+curl-retry -sSO https://www.python.org/ftp/python/$PYTHON_VERSION/Python-$PYTHON_VERSION.tgz
 tar -xzvf Python-$PYTHON_VERSION.tgz >/dev/null
 pushd Python-$PYTHON_VERSION/ || exit
 

@@ -15,3 +15,9 @@ apt-get-retry() {
     attempt=$((attempt + 1))
   done
 }
+
+# Retry flaky downloads and fail on HTTP errors. Retries can't rewind a pipe,
+# so save tarballs to a file before extracting.
+curl-retry() {
+  curl -fL --retry 5 --retry-all-errors --retry-delay 10 "$@"
+}
