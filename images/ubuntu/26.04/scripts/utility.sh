@@ -16,9 +16,8 @@ apt-get-retry() {
   done
 }
 
-# Download hosts (notably mirrors.edge.kernel.org) intermittently reset or time
-# out connections. Fail on HTTP errors instead of saving the error page, and retry
-# on any error. Retries can't rewind a pipe, so save tarballs to a file first.
+# Retry flaky downloads and fail on HTTP errors. Retries can't rewind a pipe,
+# so save tarballs to a file before extracting.
 curl-retry() {
   curl -fL --retry 5 --retry-all-errors --retry-delay 10 "$@"
 }
