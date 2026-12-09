@@ -5,7 +5,7 @@
 ### Languages
 
 - Go 1.27.5
-- Node 26.14.0
+- Node 26.15.0
 - Python 3.15.2
 - Rust 1.100.1
 
