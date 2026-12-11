@@ -6,7 +6,7 @@
 
 - Go 1.27.5
 - Node 26.15.0
-- Python 3.15.2
+- Python 3.15.3
 - Rust 1.100.1
 
 ### Package Managers
