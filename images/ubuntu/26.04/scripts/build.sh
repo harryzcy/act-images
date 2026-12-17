@@ -70,8 +70,7 @@ echo "Rust installed: $(rustc --version) at $(which rustc)"
 # requre Rust to be installed
 echo "Installing git"
 pushd /tmp || exit >/dev/null
-# kernel.org's CDN first; fall back to GitHub's tag archive when kernel.org
-# is unreachable or rejects CI runners
+# fall back to GitHub's tag archive when kernel.org is unavailable
 curl-retry --connect-timeout 30 -o git-$GIT_VERSION.tar.gz https://cdn.kernel.org/pub/software/scm/git/git-$GIT_VERSION.tar.gz ||
   curl-retry -o git-$GIT_VERSION.tar.gz https://github.com/git/git/archive/refs/tags/v$GIT_VERSION.tar.gz
 tar -xzvf git-$GIT_VERSION.tar.gz >/dev/null
