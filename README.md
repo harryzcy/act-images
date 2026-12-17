@@ -25,7 +25,7 @@ The images are build and released daily. You can find the releases [here](https:
 ## Building
 
 ```shell
-docker build -t ubuntu images/ubuntu/26.04
+docker build --build-context shared=images/shared -t ubuntu images/ubuntu/26.04
 ```
 
 ## Contributing

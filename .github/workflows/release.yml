@@ -99,6 +99,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: images/ubuntu/${{ matrix.base-image }}
+          build-contexts: shared=images/shared
           platforms: linux/${{ matrix.arch }}
           outputs: type=image,"name=${{ env.DOCKERHUB_REPO }},${{ env.GHCR_REPO }}",push-by-digest=true,name-canonical=true
           labels: ${{ steps.meta.outputs.labels }}

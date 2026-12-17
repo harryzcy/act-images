@@ -15,6 +15,7 @@ FROM base AS builder
 
 COPY --from=parse-versions /versions.env /versions.env
 COPY ./scripts /scripts
+COPY --from=shared kernel-org-autosigner.asc /scripts/
 RUN chmod +x /scripts/*.sh && \
   /scripts/build.sh && \
   rm /versions.env && \
