@@ -14,7 +14,7 @@
 - npm 12.2.3
 - pip 26.3.1
 - uv 0.13.17
-- rustup 1.29.3
+- rustup 1.29.4
 - cargo 1.100.1 ([cargo-the-binary](https://github.com/rust-lang/cargo/blob/master/src/cargo/version.rs))
 
 ### Tools
