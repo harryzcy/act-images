@@ -25,7 +25,7 @@
 - awk
 - curl
 - chktex
-- git 2.56.1
+- git 2.98.0
 - kubeconform 0.8.0
 - kube-linter 0.8.3
 - lsof
