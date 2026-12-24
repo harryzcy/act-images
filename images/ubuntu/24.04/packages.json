@@ -72,7 +72,7 @@
       },
       {
         "name": "git",
-        "version": "2.56.1"
+        "version": "2.98.0"
       },
       {
         "name": "kubeconform",
