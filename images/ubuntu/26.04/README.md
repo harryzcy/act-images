@@ -7,7 +7,7 @@
 - Go 1.27.5
 - Node 26.15.1
 - Python 3.15.3
-- Rust 1.100.1
+- Rust 1.101.0
 
 ### Package Managers
 
@@ -15,7 +15,7 @@
 - pip 26.3.1
 - uv 0.14.0
 - rustup 1.29.4
-- cargo 1.100.1 ([cargo-the-binary](https://github.com/rust-lang/cargo/blob/master/src/cargo/version.rs))
+- cargo 1.101.0 ([cargo-the-binary](https://github.com/rust-lang/cargo/blob/master/src/cargo/version.rs))
 
 ### Tools
 
